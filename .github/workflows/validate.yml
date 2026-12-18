@@ -1,0 +1,46 @@
+name: Validate OMNIA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate backend endpoint syntax
+        run: node --check api/health.js
+
+      - name: Validate embedded frontend JavaScript
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const match = html.match(/<script>([\s\S]*?)<\/script>/i);
+          if (!match) throw new Error('Embedded application script not found');
+          new Function(match[1]);
+          console.log('OMNIA frontend JavaScript syntax: OK');
+          NODE
+
+      - name: Verify application entry points
+        run: |
+          test -s index.html
+          test -s README.md
+          test -s docs/ARCHITECTURE.md
+          test -s api/health.js
+          grep -q 'Lecture Studio' index.html
+          grep -q 'Data & Privacy' index.html
