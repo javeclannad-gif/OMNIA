@@ -39,7 +39,7 @@ function show(page){if(!pages.includes(page))return;pages.forEach(name=>$(name).
 document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.go)));
 function render(){
- const lessons=get('lessons'),entries=get('entries'),questions=get('questions);
+ const lessons=get('lessons'),entries=get('entries'),questions=get('questions');
  $('lessonCount').textContent=lessons.length;$('entryCount').textContent=entries.length;$('questionCount').textContent=questions.length;
  const lessonQuery=($('lessonSearch')?.value||'').toLowerCase();
  const visibleLessons=lessons.filter(x=>(x.title+' '+x.subject+' '+x.transcript).toLowerCase().includes(lessonQuery));
