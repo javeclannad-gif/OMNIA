@@ -15,14 +15,14 @@ This repository begins with a browser-based prototype in `index.html`.
 - Knowledge Brain visual placeholder and topic listing.
 - Research Lab for saving open questions.
 - Times New Roman typography and a midnight/cobalt/cyan visual identity.
-- Browser localStorage persistence.
+- Browser localStorage persistence.\n- JSON export and restore for lessons, library entries, and research questions.\n- Original lesson transcript / notes displayed separately from the generated draft.\n- Recorded audio can be downloaded before leaving the session.
 
 ## Important limitations
 This is an early prototype, not the complete OMNIA vision.
 - Speech-to-text is not integrated. Users must paste or type transcripts.
 - Study-guide generation is deterministic text organization, not an AI model and not fact verification.
 - Automatic topic detection, chapter segmentation, live notes, quizzes, flashcards, lesson chat, mastery tracking, and semantic knowledge graph are not implemented.
-- Data stays in the current browser profile. There are no accounts, cloud sync, shared knowledge spaces, or server-side database.
+- Data stays in the current browser profile unless the user exports a backup. There are no accounts, cloud sync, shared knowledge spaces, or server-side database.\n- Audio recordings are temporary browser-session media; download them separately. They are not included in JSON backups.
 - Recording classroom audio requires permission and compliance with school rules and applicable law.
 
 ## Run locally
