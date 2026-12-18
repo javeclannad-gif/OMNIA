@@ -14,7 +14,7 @@ OMNIA is a personal and collective knowledge intelligence system: a visible brai
 - Knowledge Library with source / attribution field and search.
 - Topic clusters and clearly labelled shared-topic suggestions (not semantic proof).
 - Research Lab for questions and explicitly tentative hypotheses.
-- JSON backup and restore with format validation and rollback if local restoration fails.
+- JSON backup and restore with file-size, record-count, record-shape, and field-length validation, plus rollback if local restoration fails.
 - Local browser storage and a backend health endpoint at `/api/health`.
 
 ## Important limitations
@@ -41,3 +41,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Before enabling cloud accounts
 4. Keep provenance, attribution, disagreement, corrections, and version history.
 5. Distinguish observations, hypotheses, supported claims, independently verified claims, and unresolved questions.
 6. Sharing is voluntary and permission-based.
+
+
+## Automated checks
+
+GitHub Actions validates the serverless health endpoint, parses the embedded browser application JavaScript, and verifies key product entry points. These static checks do not substitute for real-device browser testing or end-to-end workflow tests.
